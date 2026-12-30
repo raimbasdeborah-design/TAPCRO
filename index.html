@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>YarnGrid — Tapestry Crochet Pattern Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>TAPCRO — Tapestry Crochet Pattern Studio</title>
 <style>
   :root {
     --bg: #14161a;
@@ -21,7 +21,9 @@
   html, body {
     margin: 0;
     padding: 0;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
     background: var(--bg);
     color: var(--text);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -29,60 +31,78 @@
     overflow: hidden;
   }
 
-  /* Layout */
+  /* App Shell */
   .app {
     display: grid;
-    grid-template-rows: 52px 1fr;
+    grid-template-rows: auto 1fr;
     height: 100vh;
+    height: 100dvh;
+    width: 100%;
   }
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 14px;
+    padding: 8px 14px;
+    min-height: 52px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 20;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
+    gap: 9px;
+    font-weight: 800;
     font-size: 15px;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.5px;
     white-space: nowrap;
+  }
+  .brand-sub {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0;
   }
   .brand-badge {
     background: linear-gradient(135deg, var(--accent), #e66767);
     color: #fff;
-    width: 28px;
+    width: 30px;
     height: 28px;
     border-radius: 7px;
     display: grid;
     place-items: center;
     font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
   }
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
   }
+
   .workspace {
     display: grid;
-    grid-template-columns: 315px 1fr 310px;
-    height: calc(100vh - 52px);
+    grid-template-columns: 315px minmax(0, 1fr) 310px;
+    min-height: 0;
+    height: 100%;
     overflow: hidden;
   }
   .sidebar {
     background: var(--panel);
     border-right: 1px solid var(--border);
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
   }
   .sidebar.right {
     border-right: none;
@@ -95,28 +115,33 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 10px 11px;
+    min-width: 0;
   }
   .card-title {
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     color: var(--muted);
     font-weight: 700;
     margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .row {
     display: flex;
     gap: 8px;
     align-items: center;
+    min-width: 0;
   }
   .col {
     display: flex;
     flex-direction: column;
     gap: 4px;
     flex: 1;
+    min-width: 0;
   }
   label {
     font-size: 11px;
@@ -124,6 +149,7 @@
   }
   input[type="number"], input[type="text"], select {
     width: 100%;
+    min-width: 0;
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
@@ -215,7 +241,7 @@
   }
   .palette-item {
     display: grid;
-    grid-template-columns: 26px 1fr auto;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
     align-items: center;
     gap: 7px;
     padding: 5px 6px;
@@ -263,11 +289,11 @@
   .st-badge {
     font-size: 10px;
     color: var(--muted);
-    min-width: 36px;
+    min-width: 32px;
     text-align: right;
   }
   .mini-btn {
-    padding: 2px 6px;
+    padding: 3px 6px;
     font-size: 11px;
     border-radius: 4px;
   }
@@ -280,21 +306,22 @@
   .canvas-stage {
     position: relative;
     background: #0d0f12;
-    background-image:
-      radial-gradient(#242832 1px, transparent 1px);
+    background-image: radial-gradient(#242832 1px, transparent 1px);
     background-size: 18px 18px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    min-height: 0;
   }
   .canvas-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 12px;
-    background: rgba(29, 32, 38, 0.92);
+    padding: 7px 10px;
+    background: rgba(29, 32, 38, 0.94);
     border-bottom: 1px solid var(--border);
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     z-index: 5;
   }
@@ -302,23 +329,39 @@
     display: flex;
     align-items: center;
     gap: 5px;
+    flex-wrap: wrap;
+  }
+  .active-paint-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 600;
   }
   .canvas-wrap {
     position: relative;
     flex: 1;
     overflow: hidden;
+    min-height: 0;
   }
   canvas#chartCanvas {
     display: block;
     width: 100%;
     height: 100%;
     cursor: crosshair;
+    touch-action: none;
   }
   .hud-pill {
     position: absolute;
-    bottom: 12px;
-    left: 12px;
-    background: rgba(20, 22, 26, 0.88);
+    bottom: 10px;
+    left: 10px;
+    right: auto;
+    max-width: calc(100% - 20px);
+    background: rgba(20, 22, 26, 0.9);
     border: 1px solid var(--border);
     padding: 6px 10px;
     border-radius: 6px;
@@ -329,12 +372,16 @@
     align-items: center;
     gap: 8px;
     backdrop-filter: blur(4px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .hud-dot {
     width: 12px;
     height: 12px;
     border-radius: 3px;
     border: 1px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
   }
 
   /* Right Panel: Tracker & Written Pattern */
@@ -343,12 +390,15 @@
     border: 1px solid rgba(240,138,93,0.4);
     border-radius: var(--radius);
     padding: 10px;
+    min-width: 0;
   }
   .tracker-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .dir-badge {
     font-size: 11px;
@@ -383,6 +433,7 @@
     height: 11px;
     border-radius: 3px;
     border: 1px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
   }
   .written-list {
     display: flex;
@@ -399,6 +450,7 @@
     font-size: 11.5px;
     line-height: 1.45;
     cursor: pointer;
+    overflow-wrap: anywhere;
   }
   .written-row:hover {
     border-color: var(--border);
@@ -425,8 +477,9 @@
     border-radius: 8px;
     padding: 6px;
     min-width: 195px;
-    z-index: 30;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    max-width: calc(100vw - 24px);
+    z-index: 40;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
     flex-direction: column;
     gap: 4px;
   }
@@ -443,13 +496,12 @@
     background: var(--panel-2);
   }
 
-  /* Modal */
   .modal-backdrop {
     display: none;
     position: fixed;
     inset: 0;
     background: rgba(0,0,0,0.65);
-    z-index: 50;
+    z-index: 60;
     place-items: center;
   }
   .modal-backdrop.open {
@@ -464,6 +516,84 @@
     max-width: 92vw;
   }
 
+  /* Mobile Bottom Tab Navigation (hidden on desktop) */
+  .mobile-nav {
+    display: none;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 6px 10px;
+    gap: 6px;
+    z-index: 25;
+  }
+  .mobile-nav button {
+    flex: 1;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+  }
+  .mobile-nav button.active {
+    background: var(--accent);
+    color: #14161a;
+    border-color: var(--accent);
+  }
+
+  /* Mobile & Tablet Responsive Layout */
+  @media (max-width: 960px) {
+    .app {
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .topbar {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .top-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .top-actions button {
+      padding: 5px 8px;
+      font-size: 11.5px;
+    }
+    .workspace {
+      display: block;
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+    .sidebar,
+    .canvas-stage {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .sidebar.mobile-active {
+      display: flex;
+      padding: 10px;
+    }
+    .canvas-stage.mobile-active {
+      display: flex;
+    }
+    .mobile-nav {
+      display: flex;
+    }
+    .canvas-toolbar {
+      padding: 6px 8px;
+      gap: 6px;
+    }
+    .canvas-toolbar button {
+      padding: 5px 7px;
+      font-size: 11.5px;
+    }
+    .written-list {
+      max-height: none;
+    }
+  }
+
   ::-webkit-scrollbar { width: 7px; height: 7px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #363c4a; border-radius: 4px; }
@@ -475,9 +605,9 @@
   <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">YG</div>
+      <div class="brand-badge">TC</div>
       <div>
-        YarnGrid <span style="font-weight:400; color:var(--muted); font-size:12px;">Tapestry Crochet Studio</span>
+        TAPCRO <span class="brand-sub">— Tapestry Crochet Studio</span>
       </div>
     </div>
 
@@ -490,7 +620,7 @@
       <button id="redoBtn" disabled title="Redo (Ctrl+Y)">Redo</button>
 
       <div class="dropdown" id="exportDropdown">
-        <button class="secondary" id="exportToggle">Export Pattern ▾</button>
+        <button class="secondary" id="exportToggle">Export ▾</button>
         <div class="dropdown-menu">
           <button id="exportPngBtn">Export Chart Image (.png)</button>
           <button id="exportTxtBtn">Export Written Pattern (.txt)</button>
@@ -504,9 +634,8 @@
   </header>
 
   <div class="workspace">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <!-- Image Adjustments -->
+    <!-- Left Sidebar: Setup & Colors -->
+    <aside class="sidebar" id="panelSetup">
       <div class="card">
         <div class="card-title">
           <span>1. Image Pre-Adjustments</span>
@@ -534,7 +663,6 @@
         </div>
       </div>
 
-      <!-- Size & Gauge -->
       <div class="card">
         <div class="card-title">
           <span>2. Project Size &amp; Stitch Gauge</span>
@@ -587,7 +715,6 @@
         </div>
       </div>
 
-      <!-- Color Controls -->
       <div class="card">
         <div class="card-title">
           <span>3. Colors &amp; Quantization</span>
@@ -618,7 +745,7 @@
 
           <div class="row">
             <button class="primary" id="extractColorsBtn" style="flex:1;">Auto-Extract Colors</button>
-            <button id="remapOnlyBtn" title="Remap image to your current edited palette without changing palette colors">Fit to Palette</button>
+            <button id="remapOnlyBtn" title="Remap image to your current edited palette">Fit to Palette</button>
           </div>
         </div>
 
@@ -627,25 +754,29 @@
     </aside>
 
     <!-- Center Canvas -->
-    <main class="canvas-stage">
+    <main class="canvas-stage mobile-active" id="panelChart">
       <div class="canvas-toolbar">
         <div class="tool-group">
           <button class="active" data-tool="brush" title="Paint Stitch (B)">Brush</button>
           <button data-tool="bucket" title="Flood Fill Area (G)">Fill</button>
           <button data-tool="eyedropper" title="Pick Color (I)">Picker</button>
-          <button data-tool="replace" title="Replace All Matching Color">Replace Color</button>
+          <button data-tool="replace" title="Replace All Matching Color">Replace</button>
           <button data-tool="pan" title="Pan Canvas (Space + Drag)">Pan</button>
+          <div class="active-paint-chip" id="activePaintChip" title="Active paint yarn">
+            <span class="seg-swatch" id="activePaintDot"></span>
+            <span id="activePaintName">MC</span>
+          </div>
         </div>
 
         <div class="tool-group">
           <label class="checkbox-row"><input type="checkbox" id="showGridCheck" checked /> Grid</label>
-          <label class="checkbox-row"><input type="checkbox" id="showMajorCheck" checked /> 5/10 Lines</label>
-          <label class="checkbox-row"><input type="checkbox" id="showNumsCheck" checked /> Numbers</label>
+          <label class="checkbox-row"><input type="checkbox" id="showMajorCheck" checked /> 5/10</label>
+          <label class="checkbox-row"><input type="checkbox" id="showNumsCheck" checked /> #</label>
         </div>
 
         <div class="tool-group">
           <button class="icon-btn" id="zoomOutBtn" title="Zoom Out">−</button>
-          <span id="zoomLabel" style="min-width:44px; text-align:center; font-size:12px;">100%</span>
+          <span id="zoomLabel" style="min-width:40px; text-align:center; font-size:11.5px;">100%</span>
           <button class="icon-btn" id="zoomInBtn" title="Zoom In">+</button>
           <button id="fitViewBtn">Fit</button>
         </div>
@@ -655,13 +786,13 @@
         <canvas id="chartCanvas"></canvas>
         <div class="hud-pill" id="hudPill">
           <div class="hud-dot" id="hudDot"></div>
-          <span id="hudText">Hover over chart to inspect stitches</span>
+          <span id="hudText">Tap or hover chart to inspect stitches</span>
         </div>
       </div>
     </main>
 
-    <!-- Right Sidebar -->
-    <aside class="sidebar right">
+    <!-- Right Sidebar: Pattern & Tracker -->
+    <aside class="sidebar right" id="panelPattern">
       <div class="card">
         <div class="card-title">
           <span>Tapestry Crochet Setup</span>
@@ -684,7 +815,6 @@
         </div>
       </div>
 
-      <!-- Interactive Row Tracker -->
       <div class="tracker-box">
         <div class="tracker-header">
           <label class="checkbox-row" style="font-weight:700;">
@@ -699,7 +829,7 @@
           <div class="col" style="align-items:center;">
             <div class="row" style="gap:4px;">
               <span style="font-size:12px; color:var(--muted);">Row</span>
-              <input type="number" id="activeRowInput" min="1" value="1" style="width:62px; text-align:center; font-weight:700;" />
+              <input type="number" id="activeRowInput" min="1" value="1" style="width:60px; text-align:center; font-weight:700;" />
               <span id="totalRowsLabel" style="font-size:12px; color:var(--muted);">/ 50</span>
             </div>
           </div>
@@ -709,16 +839,14 @@
         <div class="segments-flow" id="activeRowSegments"></div>
       </div>
 
-      <!-- Full Written Pattern -->
       <div class="card" style="flex:1; display:flex; flex-direction:column; min-height:200px;">
         <div class="card-title">
           <span>Written Row Instructions</span>
-          <span class="small-note">Click row to jump</span>
+          <span class="small-note">Tap row to jump</span>
         </div>
         <div class="written-list" id="writtenList" style="flex:1;"></div>
       </div>
 
-      <!-- Yarn Usage -->
       <div class="card">
         <div class="card-title">
           <span>Total Stitch Count</span>
@@ -728,6 +856,13 @@
       </div>
     </aside>
   </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="active" data-tab="chart">Chart</button>
+    <button data-tab="setup">Size &amp; Colors</button>
+    <button data-tab="pattern">Pattern &amp; Rows</button>
+  </nav>
 </div>
 
 <!-- Merge Color Modal -->
@@ -761,37 +896,31 @@
     ditherMode: 'none',
     ditherStrength: 0.75,
 
-    // Palette: [{ name, hex, rgb:[r,g,b] }]
     palette: [],
-    // Grid stores palette index per cell, row-major top-to-bottom (y=0 is top, y=rows-1 is Row 1)
     grid: new Uint16Array(48 * 48),
 
     activeColorIdx: 0,
-    tool: 'brush', // brush | bucket | eyedropper | replace | pan
+    tool: 'brush',
     showGrid: true,
     showMajor: true,
     showNums: true,
 
-    workMode: 'flat', // flat | round
-    handedness: 'right', // right | left
+    workMode: 'flat',
+    handedness: 'right',
     trackerEnabled: true,
-    activeRow: 1, // 1..rows (1 = bottom row)
+    activeRow: 1,
 
-    // Viewport
     zoom: 1,
     panX: 40,
     panY: 30,
     spaceDown: false,
+    needsFitOnShow: false,
 
-    // History
     history: [],
     historyIdx: -1,
-
-    // Merge modal
     mergingIdx: -1
   };
 
-  // Presets (sts, rows per 10cm)
   const GAUGE_PRESETS = {
     sc: [18, 20],
     waistcoat: [16, 22],
@@ -799,11 +928,36 @@
     hdc: [15, 12]
   };
 
-  // DOM Elements
   const $ = id => document.getElementById(id);
   const canvas = $('chartCanvas');
   const ctx = canvas.getContext('2d');
   const canvasWrap = $('canvasWrap');
+
+  // ==============================
+  // Mobile Tab Navigation
+  // ==============================
+  function setMobileTab(tab) {
+    document.querySelectorAll('#mobileNav button').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    $('panelChart').classList.toggle('mobile-active', tab === 'chart');
+    $('panelSetup').classList.toggle('mobile-active', tab === 'setup');
+    $('panelPattern').classList.toggle('mobile-active', tab === 'pattern');
+
+    if (tab === 'chart') {
+      requestAnimationFrame(() => {
+        resizeCanvas();
+        if (state.needsFitOnShow) {
+          fitChartToView();
+          state.needsFitOnShow = false;
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll('#mobileNav button').forEach(btn => {
+    btn.addEventListener('click', () => setMobileTab(btn.dataset.tab));
+  });
 
   // ==============================
   // Color & Math Helpers
@@ -816,7 +970,6 @@
   function rgbToHex(r, g, b) {
     return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
   }
-  // Perceptual weighted Euclidean distance (redmean)
   function colorDistSq(c1, c2) {
     const rmean = (c1[0] + c2[0]) * 0.5;
     const dr = c1[0] - c2[0];
@@ -847,7 +1000,6 @@
   // Image Resampling & Pre-adjust
   // ==============================
   function getSampledPixels(img, targetW, targetH) {
-    // Progressive downsampling for cleaner crisp details
     let curW = img.naturalWidth || img.width;
     let curH = img.naturalHeight || img.height;
 
@@ -885,7 +1037,6 @@
     const imgData = octx.getImageData(0, 0, targetW, targetH);
     const data = imgData.data;
 
-    // Apply Brightness, Contrast, Saturation directly to pixels
     const b = state.adj.brightness * 1.8;
     const cFactor = (259 * (state.adj.contrast * 1.6 + 255)) / (255 * (259 - state.adj.contrast * 1.6));
     const sat = 1 + state.adj.saturation / 100;
@@ -895,12 +1046,10 @@
       let g = data[i + 1];
       let bl = data[i + 2];
 
-      // Brightness & Contrast
       r = cFactor * (r + b - 128) + 128;
       g = cFactor * (g + b - 128) + 128;
       bl = cFactor * (bl + b - 128) + 128;
 
-      // Saturation
       const gray = 0.299 * r + 0.587 * g + 0.114 * bl;
       r = gray + (r - gray) * sat;
       g = gray + (g - gray) * sat;
@@ -923,7 +1072,6 @@
       pixels[p] = [rgba[i], rgba[i + 1], rgba[i + 2]];
     }
 
-    // Deduplicate slightly or sample if huge
     const maxSample = 8000;
     const step = Math.max(1, Math.floor(pixelCount / maxSample));
     const samples = [];
@@ -931,7 +1079,6 @@
 
     k = Math.max(2, Math.min(k, samples.length));
 
-    // K-Means++ Init
     const centroids = [samples[Math.floor(samples.length * 0.5)].slice()];
     while (centroids.length < k) {
       const dists = new Float64Array(samples.length);
@@ -955,7 +1102,6 @@
       centroids.push(samples[chosen].slice());
     }
 
-    // Iterate K-Means
     const assignments = new Int32Array(samples.length);
     for (let iter = 0; iter < 14; iter++) {
       const sums = Array.from({ length: centroids.length }, () => [0, 0, 0, 0]);
@@ -986,7 +1132,6 @@
       if (!changed && iter > 2) break;
     }
 
-    // Sort palette by luminance (lightest first as MC or darkest—let's sort by count descending so MC = most common!)
     const counts = new Array(centroids.length).fill(0);
     for (let i = 0; i < pixels.length; i++) {
       let best = 0, bestD = Infinity;
@@ -1015,7 +1160,6 @@
         grid[i] = nearestPaletteIndex([rgba[p], rgba[p + 1], rgba[p + 2]], palette);
       }
     } else {
-      // Floyd-Steinberg dithering with adjustable strength
       const buf = new Float32Array(w * h * 3);
       for (let i = 0, p = 0, b = 0; i < w * h; i++, p += 4, b += 3) {
         buf[b] = rgba[p];
@@ -1113,7 +1257,6 @@
   // Gauge & Aspect Ratio Helpers
   // ==============================
   function getStitchAspect() {
-    // stitchWidth / stitchHeight = (1/gaugeSts) / (1/gaugeRows) = gaugeRows / gaugeSts
     return Math.max(0.25, Math.min(4, state.gaugeRows / state.gaugeSts));
   }
 
@@ -1158,6 +1301,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     const rect = canvasWrap.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
     canvas.width = Math.floor(rect.width * dpr);
     canvas.height = Math.floor(rect.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1166,10 +1310,14 @@
 
   function fitChartToView() {
     const rect = canvasWrap.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      state.needsFitOnShow = true;
+      return;
+    }
     const aspect = getStitchAspect();
-    const pad = 70;
-    const availW = Math.max(100, rect.width - pad);
-    const availH = Math.max(100, rect.height - pad);
+    const pad = 64;
+    const availW = Math.max(80, rect.width - pad);
+    const availH = Math.max(80, rect.height - pad);
     const zW = availW / (state.cols * 18);
     const zH = availH / (state.rows * (18 / aspect));
     state.zoom = Math.max(0.1, Math.min(6, Math.min(zW, zH)));
@@ -1182,6 +1330,7 @@
 
   function renderChart() {
     const rect = canvasWrap.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
     ctx.clearRect(0, 0, rect.width, rect.height);
 
     const { cw, ch } = getCellDimensions();
@@ -1190,11 +1339,9 @@
     const ox = state.panX;
     const oy = state.panY;
 
-    // Subtle paper drop shadow
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.fillRect(ox + 6, oy + 6, chartW, chartH);
 
-    // Draw stitch cells
     for (let y = 0; y < state.rows; y++) {
       const cy = oy + y * ch;
       if (cy + ch < 0 || cy > rect.height) continue;
@@ -1208,7 +1355,6 @@
       }
     }
 
-    // Tracker dim overlay & active row highlight
     if (state.trackerEnabled && state.activeRow >= 1 && state.activeRow <= state.rows) {
       const activeY = state.rows - state.activeRow;
       const ay = oy + activeY * ch;
@@ -1221,7 +1367,6 @@
       ctx.strokeRect(ox - 1, ay - 1, chartW + 2, ch + 2);
     }
 
-    // Grid lines
     if (state.showGrid && cw >= 4) {
       ctx.strokeStyle = 'rgba(128, 136, 152, 0.35)';
       ctx.lineWidth = 1;
@@ -1239,7 +1384,6 @@
       ctx.stroke();
     }
 
-    // 5 / 10 stitch major ruler lines
     if (state.showMajor && cw >= 2.5) {
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
       ctx.lineWidth = 1.25;
@@ -1257,19 +1401,16 @@
       ctx.stroke();
     }
 
-    // Outer Border
     ctx.strokeStyle = '#8b95a7';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(ox, oy, chartW, chartH);
 
-    // Row & Column Numbers
     if (state.showNums && cw >= 5) {
       ctx.fillStyle = '#c9d1df';
       const fontSize = Math.max(9, Math.min(12, Math.floor(Math.min(cw, ch) * 0.65)));
       ctx.font = `600 ${fontSize}px Inter, sans-serif`;
 
       const step = cw < 11 ? 5 : 1;
-      // Row numbers (Row 1 at bottom)
       ctx.textBaseline = 'middle';
       for (let rowNum = 1; rowNum <= state.rows; rowNum++) {
         if (step > 1 && rowNum % step !== 0 && rowNum !== 1 && rowNum !== state.rows) continue;
@@ -1278,7 +1419,6 @@
         const isCurrent = state.trackerEnabled && rowNum === state.activeRow;
         ctx.fillStyle = isCurrent ? '#f08a5d' : '#b7c0d0';
 
-        // Put row number on the side where that row starts!
         const dir = getRowDirection(rowNum);
         if (dir === 'rtl') {
           ctx.textAlign = 'left';
@@ -1289,7 +1429,6 @@
         }
       }
 
-      // Column numbers along bottom (respecting handedness)
       ctx.fillStyle = '#b7c0d0';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
@@ -1303,12 +1442,14 @@
   }
 
   // ==============================
-  // Canvas Interaction (Draw / Pan)
+  // Canvas Pointer & Touch Events
   // ==============================
   let isPanning = false;
   let isPainting = false;
   let lastMouse = { x: 0, y: 0 };
   let paintChanged = false;
+  const activePointers = new Map();
+  let lastPinch = null;
 
   function screenToCell(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -1352,21 +1493,62 @@
     return changed;
   }
 
-  canvas.addEventListener('mousedown', e => {
+  function updateHudForClientPos(clientX, clientY) {
+    const cell = screenToCell(clientX, clientY);
+    if (cell) {
+      const pIdx = state.grid[cell.y * state.cols + cell.x];
+      const col = state.palette[pIdx];
+      const rowNum = state.rows - cell.y;
+      const stNum = state.handedness === 'right' ? (state.cols - cell.x) : (cell.x + 1);
+      $('hudDot').style.background = col ? col.hex : '#000';
+      $('hudText').textContent = `Row ${rowNum} • St ${stNum} • ${col ? col.name : ''}`;
+      return cell;
+    } else {
+      $('hudText').textContent = 'Tap or hover chart to inspect stitches';
+      return null;
+    }
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     lastMouse = { x: e.clientX, y: e.clientY };
+
+    if (activePointers.size === 2) {
+      if (isPainting && paintChanged) {
+        pushHistory();
+        refreshAllUI();
+      }
+      isPainting = false;
+      isPanning = false;
+      paintChanged = false;
+
+      const pts = Array.from(activePointers.values());
+      const rect = canvas.getBoundingClientRect();
+      lastPinch = {
+        dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y),
+        midX: (pts[0].x + pts[1].x) * 0.5 - rect.left,
+        midY: (pts[0].y + pts[1].y) * 0.5 - rect.top
+      };
+      return;
+    }
+
+    if (activePointers.size > 2) return;
+
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
+
     if (e.button === 1 || state.tool === 'pan' || state.spaceDown) {
       isPanning = true;
       canvas.style.cursor = 'grabbing';
       return;
     }
-    if (e.button !== 0) return;
 
-    const cell = screenToCell(e.clientX, e.clientY);
+    const cell = updateHudForClientPos(e.clientX, e.clientY);
     if (!cell) return;
     const idx = cell.y * state.cols + cell.x;
 
     if (state.tool === 'eyedropper') {
       state.activeColorIdx = state.grid[idx];
+      updateActivePaintBadge();
       renderPaletteList();
       setTool('brush');
       return;
@@ -1396,7 +1578,31 @@
     }
   });
 
-  window.addEventListener('mousemove', e => {
+  window.addEventListener('pointermove', e => {
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const rect = canvas.getBoundingClientRect();
+      const midX = (pts[0].x + pts[1].x) * 0.5 - rect.left;
+      const midY = (pts[0].y + pts[1].y) * 0.5 - rect.top;
+
+      if (lastPinch && lastPinch.dist > 0) {
+        const newZoom = Math.max(0.1, Math.min(8, state.zoom * (dist / lastPinch.dist)));
+        const scale = newZoom / state.zoom;
+        state.panX = midX - (lastPinch.midX - state.panX) * scale;
+        state.panY = midY - (lastPinch.midY - state.panY) * scale;
+        state.zoom = newZoom;
+        $('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+        renderChart();
+      }
+      lastPinch = { dist, midX, midY };
+      return;
+    }
+
     if (isPanning) {
       state.panX += e.clientX - lastMouse.x;
       state.panY += e.clientY - lastMouse.y;
@@ -1405,16 +1611,9 @@
       return;
     }
 
-    const cell = screenToCell(e.clientX, e.clientY);
-    if (cell) {
-      const pIdx = state.grid[cell.y * state.cols + cell.x];
-      const col = state.palette[pIdx];
-      const rowNum = state.rows - cell.y;
-      const stNum = state.handedness === 'right' ? (state.cols - cell.x) : (cell.x + 1);
-      $('hudDot').style.background = col ? col.hex : '#000';
-      $('hudText').textContent = `Row ${rowNum} • St ${stNum} • ${col ? col.name : ''}`;
-
-      if (isPainting && state.tool === 'brush') {
+    if (e.target === canvas || isPainting) {
+      const cell = updateHudForClientPos(e.clientX, e.clientY);
+      if (cell && isPainting && state.tool === 'brush') {
         const idx = cell.y * state.cols + cell.x;
         if (state.grid[idx] !== state.activeColorIdx) {
           state.grid[idx] = state.activeColorIdx;
@@ -1422,24 +1621,29 @@
           renderChart();
         }
       }
-    } else {
-      $('hudText').textContent = 'Hover over chart to inspect stitches';
     }
   });
 
-  window.addEventListener('mouseup', () => {
-    if (isPanning) {
-      isPanning = false;
-      canvas.style.cursor = state.tool === 'pan' || state.spaceDown ? 'grab' : 'crosshair';
-    }
-    if (isPainting) {
-      isPainting = false;
-      if (paintChanged) {
-        pushHistory();
-        refreshAllUI();
+  function handlePointerEnd(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) lastPinch = null;
+    if (activePointers.size === 0) {
+      if (isPanning) {
+        isPanning = false;
+        canvas.style.cursor = state.tool === 'pan' || state.spaceDown ? 'grab' : 'crosshair';
+      }
+      if (isPainting) {
+        isPainting = false;
+        if (paintChanged) {
+          pushHistory();
+          refreshAllUI();
+        }
       }
     }
-  });
+  }
+
+  window.addEventListener('pointerup', handlePointerEnd);
+  window.addEventListener('pointercancel', handlePointerEnd);
 
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
@@ -1462,7 +1666,6 @@
   // Written Pattern & Row Tracker
   // ==============================
   function getRowDirection(rowNum) {
-    // Returns 'rtl' or 'ltr'
     const isRS = state.workMode === 'round' ? true : (rowNum % 2 === 1);
     if (state.handedness === 'right') {
       return isRS ? 'rtl' : 'ltr';
@@ -1512,7 +1715,6 @@
     const arrow = dir === 'rtl' ? '←' : '→';
     $('trackerDirBadge').textContent = `${side} ${arrow}`;
 
-    // Active row segment chips
     const segs = getRowSegments(state.activeRow);
     const segBox = $('activeRowSegments');
     segBox.innerHTML = '';
@@ -1524,7 +1726,6 @@
       segBox.appendChild(chip);
     });
 
-    // Full written list
     const list = $('writtenList');
     list.innerHTML = '';
     for (let r = 1; r <= state.rows; r++) {
@@ -1545,7 +1746,6 @@
     const activeEl = list.children[state.activeRow - 1];
     if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
 
-    // Yarn / Stitch counts
     const counts = new Array(state.palette.length).fill(0);
     for (let i = 0; i < state.grid.length; i++) counts[state.grid[i]]++;
     const total = state.cols * state.rows;
@@ -1572,7 +1772,15 @@
   // ==============================
   // Palette UI & Operations
   // ==============================
+  function updateActivePaintBadge() {
+    const col = state.palette[state.activeColorIdx];
+    if (!col) return;
+    $('activePaintDot').style.background = col.hex;
+    $('activePaintName').textContent = col.name;
+  }
+
   function renderPaletteList() {
+    updateActivePaintBadge();
     const counts = new Array(state.palette.length).fill(0);
     for (let i = 0; i < state.grid.length; i++) counts[state.grid[i]]++;
 
@@ -1585,6 +1793,7 @@
       item.addEventListener('click', e => {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
         state.activeColorIdx = idx;
+        updateActivePaintBadge();
         renderPaletteList();
       });
 
@@ -1599,6 +1808,7 @@
         col.hex = e.target.value;
         col.rgb = hexToRgb(col.hex);
         swatchWrap.style.background = col.hex;
+        updateActivePaintBadge();
         renderChart();
         renderTrackerAndPattern();
       });
@@ -1611,6 +1821,7 @@
       nameInput.value = col.name;
       nameInput.addEventListener('focus', () => {
         state.activeColorIdx = idx;
+        updateActivePaintBadge();
         document.querySelectorAll('.palette-item').forEach((el, i) => {
           el.classList.toggle('selected', i === idx);
         });
@@ -1618,6 +1829,7 @@
       nameInput.addEventListener('change', e => {
         col.name = e.target.value.trim() || defaultColorName(idx);
         pushHistory();
+        updateActivePaintBadge();
         renderTrackerAndPattern();
       });
 
@@ -1691,7 +1903,6 @@
       const val = state.grid[i];
       if (val === fromIdx) state.grid[i] = toIdx;
     }
-    // Remove fromIdx and shift indices above it
     state.palette.splice(fromIdx, 1);
     for (let i = 0; i < state.grid.length; i++) {
       if (state.grid[i] > fromIdx) state.grid[i]--;
@@ -1723,16 +1934,14 @@
     octx.fillStyle = '#ffffff';
     octx.fillRect(0, 0, out.width, out.height);
 
-    // Header
     octx.fillStyle = '#14161a';
     octx.font = 'bold 18px Inter, sans-serif';
-    octx.fillText(`Tapestry Crochet Chart (${state.cols} sts × ${state.rows} rows)`, padL, 28);
+    octx.fillText(`TAPCRO Tapestry Chart (${state.cols} sts × ${state.rows} rows)`, padL, 28);
     octx.fillStyle = '#555c68';
     octx.font = '12px Inter, sans-serif';
     const modeTxt = state.workMode === 'flat' ? 'Flat (RS/WS)' : 'In the Round';
     octx.fillText(`Gauge: ${state.gaugeSts} sts × ${state.gaugeRows} rows / 10cm • ${modeTxt}`, padL, 48);
 
-    // Cells
     for (let y = 0; y < state.rows; y++) {
       for (let x = 0; x < state.cols; x++) {
         octx.fillStyle = state.palette[state.grid[y * state.cols + x]].hex;
@@ -1740,7 +1949,6 @@
       }
     }
 
-    // Grid & 5/10 lines
     octx.strokeStyle = 'rgba(0,0,0,0.22)';
     octx.lineWidth = 1;
     octx.beginPath();
@@ -1771,7 +1979,6 @@
     }
     octx.stroke();
 
-    // Row & Col Numbers
     octx.fillStyle = '#222';
     octx.font = 'bold 10px Inter, sans-serif';
     octx.textBaseline = 'middle';
@@ -1792,7 +1999,6 @@
       octx.fillText(colNum, padL + (x + 0.5) * cw, padT + chartH + 6);
     }
 
-    // Legend
     const counts = new Array(state.palette.length).fill(0);
     for (let i = 0; i < state.grid.length; i++) counts[state.grid[i]]++;
     const legTop = padT + chartH + 34;
@@ -1813,7 +2019,7 @@
     });
 
     const link = document.createElement('a');
-    link.download = `tapestry-chart-${state.cols}x${state.rows}.png`;
+    link.download = `tapcro-chart-${state.cols}x${state.rows}.png`;
     link.href = out.toDataURL('image/png');
     link.click();
   }
@@ -1832,8 +2038,8 @@
     const counts = new Array(state.palette.length).fill(0);
     for (let i = 0; i < state.grid.length; i++) counts[state.grid[i]]++;
     let lines = [
-      `YARNGRID TAPESTRY CROCHET PATTERN`,
-      `=================================`,
+      `TAPCRO TAPESTRY CROCHET PATTERN`,
+      `===============================`,
       `Grid Size: ${state.cols} stitches × ${state.rows} rows`,
       `Gauge: ${state.gaugeSts} sts × ${state.gaugeRows} rows per 10 cm`,
       `Mode: ${state.workMode === 'flat' ? 'Flat (turn each row)' : 'In the Round (do not turn)'}`,
@@ -1850,7 +2056,7 @@
       const segs = getRowSegments(r).map(s => `${s.count} ${state.palette[s.colorIdx].name}`).join(', ');
       lines.push(`Row ${r} (${side} ${arrow}): ${segs}`);
     }
-    downloadFile(`tapestry-pattern-${state.cols}x${state.rows}.txt`, lines.join('\n'), 'text/plain');
+    downloadFile(`tapcro-pattern-${state.cols}x${state.rows}.txt`, lines.join('\n'), 'text/plain');
   }
 
   function exportCsv() {
@@ -1862,12 +2068,13 @@
       }
       rows.push(rowNames.join(','));
     }
-    downloadFile(`tapestry-grid-${state.cols}x${state.rows}.csv`, rows.join('\n'), 'text/csv');
+    downloadFile(`tapcro-grid-${state.cols}x${state.rows}.csv`, rows.join('\n'), 'text/csv');
   }
 
   function saveProjectJson() {
     const payload = {
       version: 1,
+      app: 'TAPCRO',
       cols: state.cols,
       rows: state.rows,
       gaugeSts: state.gaugeSts,
@@ -1877,7 +2084,7 @@
       palette: state.palette,
       grid: Array.from(state.grid)
     };
-    downloadFile(`yarngrid-project-${state.cols}x${state.rows}.json`, JSON.stringify(payload), 'application/json');
+    downloadFile(`tapcro-project-${state.cols}x${state.rows}.json`, JSON.stringify(payload), 'application/json');
   }
 
   // ==============================
@@ -1889,16 +2096,13 @@
     c.height = 240;
     const g = c.getContext('2d');
 
-    // Warm tapestry folk-art botanical motif
     g.fillStyle = '#f3ead8';
     g.fillRect(0, 0, 240, 240);
 
-    // Border frame
     g.strokeStyle = '#2d4059';
     g.lineWidth = 14;
     g.strokeRect(12, 12, 216, 216);
 
-    // Inner diamond
     g.fillStyle = '#ea5455';
     g.beginPath();
     g.moveTo(120, 32);
@@ -1908,13 +2112,11 @@
     g.closePath();
     g.fill();
 
-    // Inner teal medallion
     g.fillStyle = '#2b7a78';
     g.beginPath();
     g.arc(120, 120, 56, 0, Math.PI * 2);
     g.fill();
 
-    // Golden sun flower
     g.fillStyle = '#f0a500';
     for (let a = 0; a < 8; a++) {
       const ang = (a * Math.PI) / 4;
@@ -1959,7 +2161,6 @@
     renderChart();
   }
 
-  // Upload Image
   $('uploadBtn').addEventListener('click', () => $('imageInput').click());
   $('imageInput').addEventListener('change', e => {
     const file = e.target.files[0];
@@ -1971,6 +2172,7 @@
         state.sourceImage = img;
         recalcHeightFromWidth();
         convertImage({ reExtractPalette: true });
+        setMobileTab('chart');
         fitChartToView();
       };
       img.src = ev.target.result;
@@ -1979,11 +2181,13 @@
     e.target.value = '';
   });
 
-  $('sampleBtn').addEventListener('click', loadSamplePattern);
+  $('sampleBtn').addEventListener('click', () => {
+    loadSamplePattern();
+    setMobileTab('chart');
+  });
   $('undoBtn').addEventListener('click', undo);
   $('redoBtn').addEventListener('click', redo);
 
-  // Adjustments
   const adjHandler = () => {
     state.adj.brightness = Number($('brightRange').value);
     state.adj.contrast = Number($('contrastRange').value);
@@ -2008,7 +2212,6 @@
     adjHandler();
   });
 
-  // Size & Gauge
   $('colsInput').addEventListener('change', () => {
     state.cols = Math.max(4, Math.min(500, Number($('colsInput').value) || 40));
     $('colsInput').value = state.cols;
@@ -2056,7 +2259,6 @@
     }
   });
 
-  // Colors & Quantization
   $('colorCountInput').addEventListener('change', () => {
     state.colorCount = Math.max(2, Math.min(64, Number($('colorCountInput').value) || 6));
     $('colorCountInput').value = state.colorCount;
@@ -2090,10 +2292,13 @@
     renderTrackerAndPattern();
   });
 
-  // Toolbar
   document.querySelectorAll('[data-tool]').forEach(btn => {
     btn.addEventListener('click', () => setTool(btn.dataset.tool));
   });
+  $('activePaintChip').addEventListener('click', () => {
+    if (window.innerWidth <= 960) setMobileTab('setup');
+  });
+
   $('showGridCheck').addEventListener('change', e => { state.showGrid = e.target.checked; renderChart(); });
   $('showMajorCheck').addEventListener('change', e => { state.showMajor = e.target.checked; renderChart(); });
   $('showNumsCheck').addEventListener('change', e => { state.showNums = e.target.checked; renderChart(); });
@@ -2110,7 +2315,6 @@
   });
   $('fitViewBtn').addEventListener('click', fitChartToView);
 
-  // Tapestry Setup & Tracker
   $('workModeSelect').addEventListener('change', e => {
     state.workMode = e.target.value;
     renderTrackerAndPattern();
@@ -2145,7 +2349,6 @@
     renderChart();
   });
 
-  // Export Dropdown
   $('exportToggle').addEventListener('click', e => {
     e.stopPropagation();
     $('exportDropdown').classList.toggle('open');
@@ -2183,6 +2386,7 @@
 
         pushHistory();
         refreshAllUI();
+        setMobileTab('chart');
         fitChartToView();
       } catch {
         alert('Invalid project JSON file.');
@@ -2192,7 +2396,6 @@
     e.target.value = '';
   });
 
-  // Keyboard shortcuts
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
@@ -2224,7 +2427,6 @@
 
   window.addEventListener('resize', resizeCanvas);
 
-  // Boot
   resizeCanvas();
   loadSamplePattern();
 })();
